@@ -1,6 +1,6 @@
 # Documento Mestre — Esytech CELL
 
-**Versão:** 0.2 — planejamento de correções estruturado  
+**Versão:** 0.3 — padrão de organização de arquivos definido  
 **Data:** 15/12/2026  
 **Repositório:** eliveltonsantos0793/esytechcell-site  
 **Branch documental:** docs/initial-structure  
@@ -46,9 +46,58 @@ A existência no código não substitui testes funcionais.
 Um sistema interno de ordens de serviço deverá ser avaliado separadamente.
 
 ## 6. Organização
-A organização documental seguirá o padrão consolidado no portfólio: README.md e CHANGELOG.md na raiz; assets para recursos; docs para documentação; documento-mestre, arquitetura, estrutura, manutenção, publicação, testes, decisões e histórico.
+A organização seguirá um padrão unificado da ES Tecnologia, tomando o portfólio como referência principal para a localização dos recursos e aproveitando da Barbearia a separação de responsabilidades quando a complexidade justificar.
 
-A árvore atual ainda não corresponde integralmente à estrutura-alvo. A reorganização do código e da mídia será planejada após inventário e validação dos caminhos.
+### Estrutura-alvo proposta
+
+```text
+esytechcell-site/
+├── index.html
+├── README.md
+├── CHANGELOG.md
+├── robots.txt                 # adicionar após validar a política de indexação
+├── sitemap.xml                # adicionar após validar URL e páginas públicas
+├── assets/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── script.js
+│   ├── images/
+│   │   └── ...                # imagens e versões otimizadas
+│   └── video/
+│       └── ...                # vídeos, se mantidos
+└── docs/
+    ├── index.md
+    ├── DOCUMENTO-MESTRE.md
+    ├── ARQUITETURA.md
+    ├── ESTRUTURA-DO-PROJETO.md
+    ├── GUIA-DE-MANUTENCAO.md
+    ├── PUBLICACAO-E-HOSPEDAGEM.md
+    ├── TESTES-E-VALIDACAO.md
+    ├── decisoes/
+    │   └── DECISOES-TECNICAS.md
+    └── historico/
+        └── AUDITORIA-INICIAL.md
+```
+
+### Regras de organização
+
+- **HTML:** páginas públicas na raiz enquanto o site permanecer pequeno e institucional.
+- **CSS:** em `assets/css/`. Começar com `style.css`; dividir em arquivos menores somente quando houver benefício real de manutenção.
+- **JavaScript:** em `assets/js/`. Começar com `script.js`; separar módulos por responsabilidade apenas quando a complexidade justificar.
+- **Imagens:** padronizar em `assets/images/`. A migração atual de `assets/img/` exige atualizar e conferir todas as referências antes de remover o diretório antigo.
+- **Vídeos:** manter em `assets/video/` se continuarem necessários; avaliar compressão e carregamento.
+- **Documentação:** manter em `docs/`, com decisões em `docs/decisoes/` e registros de auditoria/etapas em `docs/historico/`.
+- **Arquivos de governança:** manter `README.md` e `CHANGELOG.md` na raiz. `robots.txt` e `sitemap.xml` são recomendados, mas só devem ser criados ou ajustados depois de confirmar domínio, URL canônica e intenção de indexação.
+- **Automação:** não criar `.github/workflows/` ou scripts de otimização por padrão. Adotar somente se existir processo repetitivo, ferramenta definida e manutenção justificável.
+
+### Estado e restrições da migração
+
+A árvore acima é uma estrutura-alvo, não uma descrição do estado atual. Na auditoria da branch principal, o HTML contém CSS e JavaScript incorporados, enquanto `assets/css/style.css` e `assets/js/script.js` não são referenciados pelo HTML observado e aparentam ser versões anteriores. O diretório de imagens observado é `assets/img/`.
+
+Nenhum arquivo deve ser movido, sobrescrito ou excluído apenas para fazer a árvore coincidir com a proposta. Antes da migração, comparar os conteúdos incorporados e externos, localizar todas as referências (HTML, CSS, JavaScript, metadados e configurações de publicação), identificar a versão efetivamente utilizada e registrar o plano de transição. Preservar cópias/versões no histórico Git e validar os caminhos após cada mudança.
+
+A padronização em `assets/css/`, `assets/js/` e `assets/images/` busca consistência com o portfólio e facilidade de manutenção. A estrutura da Barbearia serve como referência para modularização e otimização quando necessárias, mas não será copiada integralmente: o Esytech CELL deve permanecer simples e proporcional ao seu escopo.
 
 ## 7. Requisitos de qualidade
 - **Responsividade:** funcionar em celulares, tablets e desktops sem sobreposição ou rolagem horizontal indevida.
@@ -71,9 +120,11 @@ A auditoria inicial será tratada em **oito etapas sequenciais**, com escopo con
 - Inspecionar integralmente index.html, assets/css/style.css e assets/js/script.js.
 - Comparar o CSS e o JavaScript incorporados no HTML com os arquivos externos, identificando versões, diferenças, dependências e duplicidades.
 - Definir a fonte de verdade de cada recurso antes de qualquer remoção ou substituição.
-- Planejar a separação de HTML, CSS e JavaScript em arquivos próprios, se confirmada como segura.
+- Planejar a separação do CSS e JavaScript incorporados para `assets/css/style.css` e `assets/js/script.js`, se confirmada como segura.
+- Definir a migração de `assets/img/` para `assets/images/` após inventário e conferência de todas as referências.
 - Corrigir referências e caminhos relativos sem alterar indevidamente o comportamento existente.
 - Não excluir arquivos legados até que seu conteúdo tenha sido comparado e sua inutilização comprovada.
+- Registrar no diff os movimentos/renomeações e validar a página após cada grupo de mudanças.
 
 **Critério de conclusão:** estrutura proposta documentada; arquivos ativos e legados identificados; plano de migração revisado; funcionamento preservado por testes de regressão após a implementação.
 
@@ -81,8 +132,10 @@ A auditoria inicial será tratada em **oito etapas sequenciais**, com escopo con
 - Inventariar imagens, logotipos, fontes, vídeos e demais recursos.
 - Identificar arquivos duplicados, não utilizados, formatos inadequados e nomes inconsistentes.
 - Avaliar otimização de imagens e do vídeo, considerando qualidade visual e tamanho.
-- Padronizar diretórios e nomes somente após conferir todas as referências no código.
-- Avaliar a eventual migração de assets/img para assets/images sem presumir que ela seja necessária.
+- Aplicar o padrão definido na seção 6: `assets/css/`, `assets/js/` e `assets/images/`.
+- Migrar `assets/img/` para `assets/images/` somente depois de conferir e atualizar todas as referências.
+- Manter vídeos em `assets/video/` se forem necessários e otimizá-los sem perda inaceitável de qualidade.
+- Não adicionar automações de build ou workflows sem necessidade demonstrada.
 
 **Critério de conclusão:** recursos inventariados, estrutura coerente e caminhos validados; nenhum recurso removido sem confirmação de que não é utilizado.
 
@@ -173,6 +226,7 @@ Uma etapa pode gerar correções adicionais se os testes revelarem problemas rel
 - Inventário registrado em historico/AUDITORIA-INICIAL.md.
 - HTML contém CSS e JavaScript incorporados.
 - Existem assets/css/style.css e assets/js/script.js não referenciados pelo HTML atual; aparentam ser versões anteriores.
+- A estrutura-alvo aprovada para planejamento usa assets/css/, assets/js/ e assets/images/, mas a migração ainda não foi executada.
 - Na branch principal consultada não foram encontrados docs/, CHANGELOG.md, robots.txt ou sitemap.xml.
 - README precisa ser alinhado ao código efetivamente carregado.
 - Testes reais de navegadores, dispositivos, acessibilidade, desempenho e SEO ainda precisam ser executados.
