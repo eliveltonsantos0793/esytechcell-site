@@ -1,39 +1,62 @@
-# Site Esytech CELL
+# Site — Esytech CELL
 
-Site institucional da Esytech CELL (assistência técnica em celulares, Tijucas - SC),
-construído apenas com **HTML5, CSS3 e JavaScript**, no mesmo estilo visual do site
-da ES Tecnologia (eliveltonsantos.com.br): tema escuro, tipografia Space Grotesk +
-DM Sans e seções numeradas.
+Site institucional da Esytech CELL, assistência técnica de celulares com atendimento em Tijucas — SC.
 
-## Estrutura
+**Site:** https://eliveltonsantos0793.github.io/esytechcell-site/  
+**Repositório:** https://github.com/eliveltonsantos0793/esytechcell-site
 
-```
-index.html                  Página única com todas as seções
-assets/
-  css/style.css             Estilos (responsivo, menu mobile, animações)
-  js/script.js              Menu, FAQ, animações e formulário -> WhatsApp
-  img/logo.jpg              Logo oficial (corrigida)
-  img/video-capa.jpg        Capa do vídeo antes/depois
-  video/antes-depois.mp4    Vídeo do serviço (Galaxy A10)
-```
+## Sobre o projeto
 
-## Seções
+O site apresenta a proposta de atendimento, serviços, processo de orçamento, demonstração de reparo, preços de referência e canais de contato. O formulário prepara uma mensagem e direciona o visitante ao WhatsApp; o site não possui backend ou banco de dados próprio no escopo atual.
 
-Início · Sobre · Serviços · Como funciona · Antes e depois (vídeo) ·
-Preços (referência Galaxy A10) · Dúvidas frequentes · Contato
+## Tecnologias
 
-O formulário de orçamento monta a mensagem e abre o WhatsApp (48) 99930-1549.
-Nenhum dado é salvo pelo site.
+- HTML5
+- CSS3
+- JavaScript puro (Vanilla JavaScript)
+- Git e GitHub
+- GitHub Pages
 
-## Como publicar
+Não há necessidade atual de React ou de outra biblioteca de interface.
 
-1. Suba todos os arquivos para a pasta pública da hospedagem (ex.: `public_html` na Hostinger).
-2. O `index.html` deve ficar na raiz do domínio.
-3. Pronto — não precisa de banco de dados nem de instalação.
+## Estrutura atual
 
-## Para editar
+A implementação publicada na branch main possui CSS e JavaScript incorporados em index.html. Também existem arquivos externos em assets/css/style.css e assets/js/script.js que não são carregados pela versão atual e precisam ser comparados antes de qualquer reorganização.
 
-- Preços de referência: seção `#precos` no `index.html`.
-- Número do WhatsApp: constante `WHATSAPP_NUMBER` em `assets/js/script.js`
-  e nos links `wa.me` do `index.html`.
-- Horários e textos: seções `#contato` e `#duvidas` no `index.html`.
+Recursos de mídia:
+- assets/img/
+- assets/video/
+
+A estrutura atual e a estrutura-alvo estão documentadas em [docs/ESTRUTURA-DO-PROJETO.md](docs/ESTRUTURA-DO-PROJETO.md).
+
+## Documentação
+
+Consulte o [índice da documentação](docs/index.md) para acessar:
+- Documento Mestre
+- Arquitetura
+- Estrutura do Projeto
+- Guia de Manutenção
+- Publicação e Hospedagem
+- Testes e Validação
+- Decisões Técnicas
+- Auditoria Inicial
+
+## Executar localmente
+
+1. Clone o repositório.
+2. Abra a pasta no Visual Studio Code.
+3. Abra index.html no navegador ou utilize uma extensão de servidor local.
+
+A versão estática atual não exige instalação de dependências.
+
+## Fluxo de contribuição
+
+- Criar uma branch específica para cada etapa.
+- Não realizar alterações diretamente na branch main.
+- Testar e revisar as mudanças antes do Pull Request.
+- Atualizar documentação e CHANGELOG.md quando necessário.
+- Integrar e publicar somente após revisão e autorização do responsável.
+
+## Situação
+
+A documentação inicial está em elaboração na branch docs/initial-structure. A branch main e o site publicado permanecem inalterados nesta etapa.
