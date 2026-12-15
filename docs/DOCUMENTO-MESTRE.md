@@ -1,12 +1,12 @@
 # Documento Mestre — Esytech CELL
 
-**Versão:** 0.1 — rascunho para revisão  
+**Versão:** 0.2 — planejamento de correções estruturado  
 **Data:** 15/12/2026  
 **Repositório:** eliveltonsantos0793/esytechcell-site  
 **Branch documental:** docs/initial-structure  
 **Site:** https://eliveltonsantos0793.github.io/esytechcell-site/
 
-> Este documento registra fatos observados e propostas ainda não aprovadas. Sua criação não autoriza mudanças no código nem no site publicado.
+> Este documento registra fatos observados, decisões de planejamento e itens sujeitos à validação. A aprovação do plano não equivale à autorização automática para integrar alterações na branch principal ou publicar mudanças no site.
 
 ## 1. Finalidade
 Consolidar propósito comercial, escopo funcional, decisões técnicas e critérios de qualidade do site. É a referência principal para planejar e avaliar futuras alterações.
@@ -39,6 +39,8 @@ A existência no código não substitui testes funcionais.
 ## 5. Escopo técnico
 **Stack:** HTML5, CSS3, JavaScript puro, Git e GitHub. GitHub Pages é a hospedagem atual observada.
 
+**Diretriz técnica:** manter HTML, CSS e JavaScript nativos (Vanilla JS) para o site institucional estático. React ou outro framework não será introduzido sem necessidade técnica demonstrável, justificativa documentada e aprovação prévia.
+
 **Fora do escopo atual:** migração para React ou outro framework sem justificativa aprovada; backend e banco de dados no site público; cadastro de clientes; painel administrativo; pagamentos online.
 
 Um sistema interno de ordens de serviço deverá ser avaliado separadamente.
@@ -62,25 +64,124 @@ A árvore atual ainda não corresponde integralmente à estrutura-alvo. A reorga
 - Pix, cartão, parcelamento, coleta, entrega e garantia devem ser coerentes em toda a página.
 - Não publicar preços ou condições desatualizados.
 
-## 9. Governança
+## 9. Plano de correções e aprimoramento
+A auditoria inicial será tratada em **oito etapas sequenciais**, com escopo controlado e validação ao final de cada etapa. A divisão permite corrigir primeiro a base estrutural, depois comportamento e qualidade, reduzindo o risco de introduzir regressões.
+
+### Etapa 1 — Consolidação e organização do código
+- Inspecionar integralmente index.html, assets/css/style.css e assets/js/script.js.
+- Comparar o CSS e o JavaScript incorporados no HTML com os arquivos externos, identificando versões, diferenças, dependências e duplicidades.
+- Definir a fonte de verdade de cada recurso antes de qualquer remoção ou substituição.
+- Planejar a separação de HTML, CSS e JavaScript em arquivos próprios, se confirmada como segura.
+- Corrigir referências e caminhos relativos sem alterar indevidamente o comportamento existente.
+- Não excluir arquivos legados até que seu conteúdo tenha sido comparado e sua inutilização comprovada.
+
+**Critério de conclusão:** estrutura proposta documentada; arquivos ativos e legados identificados; plano de migração revisado; funcionamento preservado por testes de regressão após a implementação.
+
+### Etapa 2 — Organização dos recursos e arquivos
+- Inventariar imagens, logotipos, fontes, vídeos e demais recursos.
+- Identificar arquivos duplicados, não utilizados, formatos inadequados e nomes inconsistentes.
+- Avaliar otimização de imagens e do vídeo, considerando qualidade visual e tamanho.
+- Padronizar diretórios e nomes somente após conferir todas as referências no código.
+- Avaliar a eventual migração de assets/img para assets/images sem presumir que ela seja necessária.
+
+**Critério de conclusão:** recursos inventariados, estrutura coerente e caminhos validados; nenhum recurso removido sem confirmação de que não é utilizado.
+
+### Etapa 3 — Correções funcionais
+- Testar e corrigir navegação, menu mobile, links internos e externos.
+- Validar FAQ, formulário, montagem da mensagem e abertura do WhatsApp.
+- Verificar vídeo, controles, estados e comportamento em falhas ou ausência de recursos.
+- Corrigir erros de JavaScript e interações inconsistentes.
+
+**Critério de conclusão:** funcionalidades previstas executam corretamente nos cenários testados, com erros conhecidos registrados.
+
+### Etapa 4 — Responsividade e compatibilidade
+- Avaliar layouts em larguras representativas de celular, tablet e desktop.
+- Verificar ausência de cortes, sobreposições, conteúdo inacessível e rolagem horizontal indevida.
+- Testar, quando houver dispositivos e ambientes disponíveis, Chrome, Safari, Edge, Firefox e Samsung Internet.
+- Registrar navegador, versão, dispositivo, cenário e resultado dos testes.
+
+**Critério de conclusão:** problemas responsivos identificados corrigidos e matriz de compatibilidade preenchida. Não declarar suporte a ambientes que não tenham sido testados.
+
+### Etapa 5 — Acessibilidade e experiência de uso
+- Revisar semântica HTML, hierarquia de títulos, rótulos e nomes acessíveis.
+- Validar navegação por teclado, ordem de foco e foco visível.
+- Verificar contraste, legibilidade, mensagens de formulário e alternativas para conteúdo visual.
+- Respeitar prefers-reduced-motion e evitar interações que dependam exclusivamente de movimento ou ponteiro.
+
+**Critério de conclusão:** checklist de acessibilidade executado, problemas relevantes corrigidos e limitações restantes documentadas.
+
+### Etapa 6 — Desempenho e otimização
+- Medir o estado inicial e o resultado das otimizações com ferramentas apropriadas, como Lighthouse ou PageSpeed Insights.
+- Avaliar peso e dimensões de imagens, fontes, vídeo, CSS e JavaScript.
+- Otimizar carregamento e recursos sem degradar a experiência ou a qualidade visual.
+- Registrar métricas antes/depois e condições da medição.
+
+**Critério de conclusão:** medições registradas, gargalos prioritários tratados e eventuais limitações justificadas. Não prometer pontuações ou ganhos antes da medição.
+
+### Etapa 7 — SEO local, metadados e segurança
+- Revisar title, description, canonical quando aplicável, Open Graph e metadados de compartilhamento.
+- Avaliar dados estruturados adequados ao negócio, sem inserir informações não confirmadas.
+- Verificar indexação, robots.txt e sitemap.xml conforme a configuração real do GitHub Pages.
+- Conferir consistência de nome comercial, área de atendimento, canais e informações públicas.
+- Revisar privacidade do formulário e dos links externos; não expor segredos ou dados pessoais.
+
+**Critério de conclusão:** itens aplicáveis implementados e validados; informações comerciais confirmadas; dados estruturados e indexação revisados.
+
+### Etapa 8 — Auditoria final e publicação
+- Executar testes de regressão do site completo após as etapas anteriores.
+- Revisar funcionamento, responsividade, acessibilidade, desempenho, SEO e links.
+- Conferir documentação, CHANGELOG, README e diferenças em relação à branch principal.
+- Preparar Pull Request com resumo, evidências, testes executados e limitações conhecidas.
+- Integrar à branch principal e publicar somente após revisão e autorização expressa do responsável.
+
+**Critério de conclusão:** auditoria final documentada, Pull Request revisado e integração/publicação autorizadas.
+
+### Método obrigatório de execução por etapa
+Cada etapa seguirá este ciclo:
+1. **Diagnóstico:** examinar o estado real e registrar evidências.
+2. **Planejamento:** definir alterações, riscos, arquivos envolvidos e critérios de aceite.
+3. **Implementação:** trabalhar em branch específica, sem editar diretamente a branch principal.
+4. **Validação:** executar testes proporcionais às mudanças e registrar resultados reais.
+5. **Documentação:** atualizar este documento e os documentos técnicos/históricos afetados.
+6. **Revisão e autorização:** apresentar o diff e os resultados ao responsável; não avançar para integração ou publicação sem autorização.
+
+Uma etapa pode gerar correções adicionais se os testes revelarem problemas relacionados. Nesse caso, o escopo adicional deve ser explicado e registrado antes de ser executado. A conclusão de uma etapa não significa aprovação automática da seguinte.
+
+### Ordem e estado do plano
+| Etapa | Descrição | Estado |
+|---|---|---|
+| 1 | Consolidação e organização do código | Planejada — aguarda início autorizado |
+| 2 | Organização dos recursos e arquivos | Planejada |
+| 3 | Correções funcionais | Planejada |
+| 4 | Responsividade e compatibilidade | Planejada |
+| 5 | Acessibilidade e experiência de uso | Planejada |
+| 6 | Desempenho e otimização | Planejada |
+| 7 | SEO local, metadados e segurança | Planejada |
+| 8 | Auditoria final e publicação | Planejada |
+
+## 10. Governança
 1. Auditar antes de alterar.
-2. Criar branch específica para cada etapa.
+2. Criar branch específica para cada etapa ou conjunto isolado de alterações.
 3. Preservar a branch principal main.
 4. Registrar decisões que alterem escopo ou arquitetura.
 5. Separar documentação, correções funcionais e mudanças visuais.
 6. Validar diff e testes antes do Pull Request.
 7. Não integrar nem publicar definitivamente sem revisão e autorização do responsável.
+8. Não declarar testes, compatibilidade, acessibilidade ou ganhos de desempenho sem evidências de execução.
 
-## 10. Estado inicial e pendências
+## 11. Estado inicial e pendências
 - Inventário registrado em historico/AUDITORIA-INICIAL.md.
 - HTML contém CSS e JavaScript incorporados.
 - Existem assets/css/style.css e assets/js/script.js não referenciados pelo HTML atual; aparentam ser versões anteriores.
 - Na branch principal consultada não foram encontrados docs/, CHANGELOG.md, robots.txt ou sitemap.xml.
 - README precisa ser alinhado ao código efetivamente carregado.
 - Testes reais de navegadores, dispositivos, acessibilidade, desempenho e SEO ainda precisam ser executados.
+- As oito etapas de correção estão planejadas; nenhuma etapa técnica de correção foi declarada concluída por este planejamento.
 
-## 11. Aprovação
-Aprovar objetivo, posicionamento, escopo, stack, estrutura documental, fluxo de desenvolvimento e critérios de validação. Mudanças posteriores de escopo devem ser registradas antes da implementação.
+## 12. Aprovação
+Aprovar objetivo, posicionamento, escopo, stack, estrutura documental, plano de oito etapas, fluxo de desenvolvimento e critérios de validação. Mudanças posteriores de escopo devem ser registradas antes da implementação.
 
-## 12. Manutenção
-Atualizar este documento quando houver mudança relevante de objetivo, escopo, stack, arquitetura, publicação ou operação comercial. Resultados de testes permanecem nos documentos específicos.
+A aprovação deste documento define a direção do trabalho, mas cada etapa deve respeitar o método de execução e os critérios de aceite aqui descritos. A integração na branch principal e a publicação permanecem sujeitas à autorização expressa do responsável.
+
+## 13. Manutenção
+Atualizar este documento quando houver mudança relevante de objetivo, escopo, stack, arquitetura, plano, publicação ou operação comercial. Resultados detalhados de testes permanecem nos documentos específicos.
