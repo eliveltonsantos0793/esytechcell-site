@@ -1,6 +1,6 @@
 # Documento Mestre — Esytech CELL
 
-**Versão:** 0.3 — padrão de organização de arquivos definido  
+**Versão:** 0.4 — organização por responsabilidade e função definida  
 **Data:** 15/12/2026  
 **Repositório:** eliveltonsantos0793/esytechcell-site  
 **Branch documental:** docs/initial-structure  
@@ -46,7 +46,7 @@ A existência no código não substitui testes funcionais.
 Um sistema interno de ordens de serviço deverá ser avaliado separadamente.
 
 ## 6. Organização
-A organização seguirá um padrão unificado da ES Tecnologia, tomando o portfólio como referência principal para a localização dos recursos e aproveitando da Barbearia a separação de responsabilidades quando a complexidade justificar.
+A organização seguirá um padrão unificado da ES Tecnologia: localização dos recursos inspirada no portfólio e separação por responsabilidade inspirada na Barbearia. O objetivo é que cada arquivo tenha uma função clara, facilitando manutenção, diagnóstico e evolução sem introduzir módulos vazios ou complexidade desnecessária.
 
 ### Estrutura-alvo proposta
 
@@ -55,17 +55,28 @@ esytechcell-site/
 ├── index.html
 ├── README.md
 ├── CHANGELOG.md
-├── robots.txt                 # adicionar após validar a política de indexação
-├── sitemap.xml                # adicionar após validar URL e páginas públicas
+├── robots.txt
+├── sitemap.xml
 ├── assets/
 │   ├── css/
-│   │   └── style.css
+│   │   ├── colors.css          # variáveis, paleta e tokens visuais
+│   │   ├── style.css           # estilos-base e composição global
+│   │   ├── components.css      # componentes reutilizáveis, se houver
+│   │   ├── responsive.css      # breakpoints e ajustes responsivos
+│   │   └── privacy.css         # somente se existir página de privacidade
 │   ├── js/
-│   │   └── script.js
+│   │   ├── main.js             # ponto de entrada e inicialização
+│   │   ├── navigation.js       # menu e navegação da página
+│   │   ├── faq.js              # comportamento do FAQ
+│   │   ├── contact-form.js     # formulário e composição da mensagem WhatsApp
+│   │   └── animations.js       # IntersectionObserver e efeitos de rolagem
 │   ├── images/
-│   │   └── ...                # imagens e versões otimizadas
+│   │   └── ...                 # originais e versões otimizadas
 │   └── video/
-│       └── ...                # vídeos, se mantidos
+│       └── ...                 # vídeos, se mantidos
+├── scripts/                    # ferramentas auxiliares, somente se necessárias
+├── .github/
+│   └── workflows/              # automações, somente se justificadas
 └── docs/
     ├── index.md
     ├── DOCUMENTO-MESTRE.md
@@ -80,16 +91,38 @@ esytechcell-site/
         └── AUDITORIA-INICIAL.md
 ```
 
-### Regras de organização
+A árvore representa a arquitetura-alvo lógica. Arquivos condicionais ou ainda não justificados — como `components.css`, `privacy.css`, `scripts/` e `.github/workflows/` — só serão criados se a auditoria confirmar necessidade. Não criar arquivos vazios apenas para preencher a estrutura.
 
-- **HTML:** páginas públicas na raiz enquanto o site permanecer pequeno e institucional.
-- **CSS:** em `assets/css/`. Começar com `style.css`; dividir em arquivos menores somente quando houver benefício real de manutenção.
-- **JavaScript:** em `assets/js/`. Começar com `script.js`; separar módulos por responsabilidade apenas quando a complexidade justificar.
-- **Imagens:** padronizar em `assets/images/`. A migração atual de `assets/img/` exige atualizar e conferir todas as referências antes de remover o diretório antigo.
-- **Vídeos:** manter em `assets/video/` se continuarem necessários; avaliar compressão e carregamento.
+### Regras de organização por responsabilidade
+
+- **HTML:** páginas públicas na raiz enquanto o site permanecer pequeno e institucional. O HTML deve estruturar o conteúdo e carregar os arquivos externos, sem concentrar grandes blocos de CSS e JavaScript incorporados.
+- **CSS — `assets/css/`:**
+  - `colors.css`: variáveis CSS, paleta, tipografia e tokens globais de design.
+  - `style.css`: reset/base, estrutura global, seções e estilos principais.
+  - `components.css`: estilos de elementos reutilizáveis, quando a quantidade e independência dos componentes justificarem.
+  - `responsive.css`: media queries, breakpoints e ajustes específicos para celular, tablet e desktop.
+  - `privacy.css`: estilos exclusivos de uma página de privacidade, somente se essa página fizer parte do escopo.
+- **JavaScript — `assets/js/`:**
+  - `main.js`: ponto de entrada; importa e inicializa os módulos necessários.
+  - `navigation.js`: menu, navegação móvel e estado da seção ativa, se confirmado na auditoria.
+  - `faq.js`: interação de abertura e fechamento das perguntas frequentes.
+  - `contact-form.js`: validação, coleta dos campos e montagem da mensagem para WhatsApp.
+  - `animations.js`: IntersectionObserver, animações de entrada e comportamento relacionado à rolagem.
+  - Um módulo `data.js` só será criado se houver conjuntos de dados que devam ser mantidos separados da lógica.
+- **Imagens:** padronizar em `assets/images/`. A migração atual de `assets/img/` exige atualizar e conferir todas as referências antes de remover o diretório antigo. Avaliar formatos responsivos e WebP/AVIF quando compatíveis.
+- **Vídeos:** manter em `assets/video/` se continuarem necessários; avaliar compressão, dimensões e carregamento.
+- **Scripts e automações:** ferramentas auxiliares ficam em `scripts/`; workflows em `.github/workflows/`. Só adotar quando houver processo repetitivo, ferramenta definida e manutenção justificável.
 - **Documentação:** manter em `docs/`, com decisões em `docs/decisoes/` e registros de auditoria/etapas em `docs/historico/`.
-- **Arquivos de governança:** manter `README.md` e `CHANGELOG.md` na raiz. `robots.txt` e `sitemap.xml` são recomendados, mas só devem ser criados ou ajustados depois de confirmar domínio, URL canônica e intenção de indexação.
-- **Automação:** não criar `.github/workflows/` ou scripts de otimização por padrão. Adotar somente se existir processo repetitivo, ferramenta definida e manutenção justificável.
+- **Arquivos de governança:** manter `README.md` e `CHANGELOG.md` na raiz. `robots.txt` e `sitemap.xml` só devem ser criados ou ajustados depois de confirmar domínio, URL canônica e intenção de indexação.
+
+### Regras de dependência e carregamento
+
+- Os arquivos CSS devem ser carregados em ordem coerente: tokens/cores antes dos estilos gerais e ajustes responsivos depois das regras-base.
+- O JavaScript deve ter um ponto de entrada claro (`main.js`) e módulos com responsabilidades delimitadas.
+- Preferir módulos ES (`type="module"`) quando a divisão em arquivos for implementada, validando compatibilidade e caminhos no GitHub Pages.
+- Evitar declarar a mesma função, variável global ou regra CSS em mais de um módulo.
+- Não dividir código por quantidade de linhas: dividir por responsabilidade, coesão e necessidade de manutenção.
+- Se a auditoria demonstrar que um módulo separado não agrega valor, manter a função no módulo mais próximo e registrar a decisão.
 
 ### Estado e restrições da migração
 
@@ -120,7 +153,7 @@ A auditoria inicial será tratada em **oito etapas sequenciais**, com escopo con
 - Inspecionar integralmente index.html, assets/css/style.css e assets/js/script.js.
 - Comparar o CSS e o JavaScript incorporados no HTML com os arquivos externos, identificando versões, diferenças, dependências e duplicidades.
 - Definir a fonte de verdade de cada recurso antes de qualquer remoção ou substituição.
-- Planejar a separação do CSS e JavaScript incorporados para `assets/css/style.css` e `assets/js/script.js`, se confirmada como segura.
+- Planejar a extração e divisão do CSS por função (cores/tokens, estilos globais, componentes e responsividade) e do JavaScript por comportamento (inicialização, navegação, FAQ, formulário e animações), conforme as responsabilidades efetivamente encontradas.
 - Definir a migração de `assets/img/` para `assets/images/` após inventário e conferência de todas as referências.
 - Corrigir referências e caminhos relativos sem alterar indevidamente o comportamento existente.
 - Não excluir arquivos legados até que seu conteúdo tenha sido comparado e sua inutilização comprovada.
@@ -132,7 +165,7 @@ A auditoria inicial será tratada em **oito etapas sequenciais**, com escopo con
 - Inventariar imagens, logotipos, fontes, vídeos e demais recursos.
 - Identificar arquivos duplicados, não utilizados, formatos inadequados e nomes inconsistentes.
 - Avaliar otimização de imagens e do vídeo, considerando qualidade visual e tamanho.
-- Aplicar o padrão definido na seção 6: `assets/css/`, `assets/js/` e `assets/images/`.
+- Aplicar o padrão definido na seção 6: CSS e JavaScript separados por responsabilidade em `assets/css/` e `assets/js/`, além de imagens em `assets/images/`.
 - Migrar `assets/img/` para `assets/images/` somente depois de conferir e atualizar todas as referências.
 - Manter vídeos em `assets/video/` se forem necessários e otimizá-los sem perda inaceitável de qualidade.
 - Não adicionar automações de build ou workflows sem necessidade demonstrada.
@@ -226,6 +259,7 @@ Uma etapa pode gerar correções adicionais se os testes revelarem problemas rel
 - Inventário registrado em historico/AUDITORIA-INICIAL.md.
 - HTML contém CSS e JavaScript incorporados.
 - Existem assets/css/style.css e assets/js/script.js não referenciados pelo HTML atual; aparentam ser versões anteriores.
+- A arquitetura-alvo foi refinada para separar CSS e JavaScript por responsabilidade, inspirada na organização da Barbearia; a extração e criação dos módulos dependem do inventário da Etapa 1.
 - A estrutura-alvo aprovada para planejamento usa assets/css/, assets/js/ e assets/images/, mas a migração ainda não foi executada.
 - Na branch principal consultada não foram encontrados docs/, CHANGELOG.md, robots.txt ou sitemap.xml.
 - README precisa ser alinhado ao código efetivamente carregado.
