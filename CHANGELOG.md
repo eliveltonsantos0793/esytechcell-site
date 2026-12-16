@@ -1,5 +1,9 @@
 # Changelog — Esytech CELL
 
+## 16/12/2026 — Identidade visual da prévia de compartilhamento
+- Atualizadas as imagens Open Graph e Twitter para utilizar a logo oficial da Esytech CELL, em URL absoluta no domínio público.
+- Incluído texto alternativo para a imagem de compartilhamento.
+
 Mudanças relevantes em ordem cronológica inversa. Detalhes técnicos e evidências ficam em `docs/`.
 
 ## 15/12/2026 — Reorganização estrutural
