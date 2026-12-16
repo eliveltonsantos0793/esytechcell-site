@@ -1,39 +1,41 @@
-# Site Esytech CELL
+# Esytech CELL
 
-Site institucional da Esytech CELL (assistência técnica em celulares, Tijucas - SC),
-construído apenas com **HTML5, CSS3 e JavaScript**, no mesmo estilo visual do site
-da ES Tecnologia (eliveltonsantos.com.br): tema escuro, tipografia Space Grotesk +
-DM Sans e seções numeradas.
+Site institucional da Esytech CELL, assistência técnica de celulares com atendimento em Tijucas — SC.
 
-## Estrutura
+**Site:** https://eliveltonsantos0793.github.io/esytechcell-site/
 
-```
-index.html                  Página única com todas as seções
-assets/
-  css/style.css             Estilos (responsivo, menu mobile, animações)
-  js/script.js              Menu, FAQ, animações e formulário -> WhatsApp
-  img/logo.jpg              Logo oficial (corrigida)
-  img/video-capa.jpg        Capa do vídeo antes/depois
-  video/antes-depois.mp4    Vídeo do serviço (Galaxy A10)
-```
+## Objetivo
+Apresentar serviços e processo de atendimento e permitir que o visitante prepare uma solicitação de orçamento pelo WhatsApp. O site é estático e não possui backend ou banco de dados próprio.
 
-## Seções
+## Tecnologias
+- HTML5
+- CSS3
+- JavaScript puro em módulos ES
+- GitHub Pages
 
-Início · Sobre · Serviços · Como funciona · Antes e depois (vídeo) ·
-Preços (referência Galaxy A10) · Dúvidas frequentes · Contato
+Não há dependência de React ou processo de build.
 
-O formulário de orçamento monta a mensagem e abre o WhatsApp (48) 99930-1549.
-Nenhum dado é salvo pelo site.
+## Organização
+- `index.html`: estrutura, conteúdo, metadados e dados estruturados.
+- `assets/css/colors.css`: tokens e variáveis visuais.
+- `assets/css/style.css`: estilos-base e seções.
+- `assets/css/responsive.css`: breakpoints, movimento reduzido e impressão.
+- `assets/js/main.js`: inicialização dos módulos.
+- `navigation.js`: menu móvel e navegação.
+- `comparison.js`: comparador antes/depois.
+- `quote-builder.js`: formulário, resumo, WhatsApp e cópia.
+- `faq.js`: acordeão FAQ.
+- `footer.js`: ano do rodapé.
+- `assets/images/`: imagens do site.
+- `assets/video/`: vídeo de demonstração.
+- `assets/legacy/`: versões externas anteriores preservadas, não carregadas.
+- `docs/`: documentação de arquitetura, decisões, manutenção, publicação, testes e histórico.
 
-## Como publicar
+## Executar localmente
+Abra o projeto com um servidor HTTP local (por exemplo, Live Server no VS Code). Os módulos JavaScript ES devem ser testados via HTTP/HTTPS, não abrindo diretamente por `file://`.
 
-1. Suba todos os arquivos para a pasta pública da hospedagem (ex.: `public_html` na Hostinger).
-2. O `index.html` deve ficar na raiz do domínio.
-3. Pronto — não precisa de banco de dados nem de instalação.
+## Documentação
+Consulte [docs/index.md](docs/index.md).
 
-## Para editar
-
-- Preços de referência: seção `#precos` no `index.html`.
-- Número do WhatsApp: constante `WHATSAPP_NUMBER` em `assets/js/script.js`
-  e nos links `wa.me` do `index.html`.
-- Horários e textos: seções `#contato` e `#duvidas` no `index.html`.
+## Governança
+O trabalho é realizado em branches específicas. Mudanças estruturais e funcionais devem atualizar documentação e CHANGELOG. A integração na branch principal deve ocorrer após revisão e validação.
