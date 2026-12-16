@@ -1,52 +1,21 @@
 # Auditoria Inicial — Esytech CELL
 
 **Data:** 15/12/2026  
-**Branch examinada:** main  
-**Repositório:** eliveltonsantos0793/esytechcell-site
+**Branch inicialmente examinada:** main
 
-## 1. Inventário
-A árvore atual contém README.md, index.html, assets/css/style.css, assets/js/script.js, imagens em assets/img/ e assets/video/antes-depois.mp4.
+## 1. Estado inicial
+O HTML continha CSS e JavaScript incorporados. Também existiam arquivos externos em `assets/css/style.css` e `assets/js/script.js` que não eram carregados pela página e aparentavam pertencer a uma versão anterior. As imagens ficavam em `assets/img/`; o vídeo em `assets/video/antes-depois.mp4`.
 
-Na branch consultada não foram encontrados CHANGELOG.md, docs/, robots.txt ou sitemap.xml.
+## 2. Funcionalidades identificadas no código inicial
+Navegação móvel, comparador antes/depois, construtor de orçamento, mensagem WhatsApp, cópia da mensagem, FAQ, ano do rodapé e vídeo de demonstração.
 
-## 2. Divergência de implementação
-O index.html possui aproximadamente 1.403 linhas.
-- Bloco CSS incorporado entre as linhas 42 e 616.
-- Bloco JavaScript incorporado iniciado por volta da linha 1.145.
-- Nenhum link para assets/css/style.css.
-- Nenhum carregamento de assets/js/script.js.
+## 3. Reorganização estrutural — 15/12/2026
+- CSS extraído em `colors.css`, `style.css` e `responsive.css`.
+- JavaScript extraído em `main.js`, `navigation.js`, `comparison.js`, `quote-builder.js`, `faq.js` e `footer.js`.
+- HTML atualizado para carregar CSS externo e módulos ES.
+- Imagens movidas de `assets/img/` para `assets/images/`; referências atualizadas.
+- Arquivos CSS/JS anteriores preservados em `assets/legacy/`.
+- Vídeo mantido sem recompressão.
 
-Os arquivos externos existem, mas não participam da página atual conforme as referências encontradas. Parecem representar uma versão anterior e não foram removidos nem conectados.
-
-## 3. Conteúdo e funcionalidades identificados
-- Metadados SEO e Open Graph.
-- Dados estruturados LocalBusiness.
-- Navegação e seções institucionais.
-- Serviços e processo de atendimento.
-- Comparação visual antes/depois.
-- Vídeo de demonstração.
-- Preços de referência.
-- FAQ.
-- Formulário que prepara mensagem para WhatsApp.
-- Rodapé e botão flutuante de contato.
-
-A presença no código não substitui testes funcionais.
-
-## 4. Recursos e observações
-- O vídeo possui aproximadamente 7,4 MB.
-- O HTML referencia imagens de assets/img/.
-- Fontes são carregadas do Google Fonts.
-- O README descreve os arquivos CSS e JavaScript externos como ativos, mas o HTML atual não os carrega.
-- O README informa que o site não armazena dados e que o formulário abre o WhatsApp; manter a descrição alinhada ao fluxo real.
-
-## 5. Riscos e próximos passos
-1. Comparar arquivos externos com os blocos incorporados.
-2. Confirmar se imagens com nomes semelhantes são distintas ou duplicadas.
-3. Atualizar README e documentação.
-4. Planejar extração de CSS e JavaScript em branch própria, preservando comportamento.
-5. Avaliar migração de assets/img/ para assets/images/ com atualização e teste de todas as referências.
-6. Executar testes de navegadores, acessibilidade, desempenho e SEO.
-7. Revisar condições comerciais e texto de garantia.
-
-## 6. Limitações
-Esta etapa foi inspeção da árvore e do código-fonte. Não foram executados testes em dispositivos físicos, navegadores reais, leitores de tela, Lighthouse ou ferramentas externas de validação. Registrar esses resultados em etapa própria.
+## 4. Limitações da validação
+Foram feitas verificações estáticas de composição, caminhos e organização. Não foram executados testes em navegadores/dispositivos físicos, leitores de tela, Lighthouse ou ferramentas externas. Esses testes permanecem pendentes e não se declara compatibilidade ou ganho de desempenho.

@@ -1,0 +1,24 @@
+:root{
+  color-scheme:dark;
+  --bg:#07111f;
+  --bg-2:#0a1829;
+  --panel:#0e1e33;
+  --panel-2:#12263f;
+  --line:rgba(160,190,224,.16);
+  --text:#f4f8ff;
+  --muted:#aebfd4;
+  --muted-2:#8298b2;
+  --blue:#43bfff;
+  --blue-dark:#087fc4;
+  --mint:#2ee6a8;
+  --amber:#ffc857;
+  --light:#edf5fb;
+  --light-2:#dfeef8;
+  --ink:#0a1b2d;
+  --ink-muted:#496177;
+  --radius:22px;
+  --container:1180px;
+  --display:"Archivo",Arial,sans-serif;
+  --body:"Public Sans",Arial,sans-serif;
+  --shadow:0 28px 70px rgba(0,0,0,.34);
+}

@@ -1,6 +1,6 @@
 # Documento Mestre — Esytech CELL
 
-**Versão:** 0.4 — organização por responsabilidade e função definida  
+**Versão:** 0.5 — reorganização estrutural implementada  
 **Data:** 15/12/2026  
 **Repositório:** eliveltonsantos0793/esytechcell-site  
 **Branch documental:** docs/initial-structure  
@@ -55,28 +55,21 @@ esytechcell-site/
 ├── index.html
 ├── README.md
 ├── CHANGELOG.md
-├── robots.txt
-├── sitemap.xml
 ├── assets/
 │   ├── css/
-│   │   ├── colors.css          # variáveis, paleta e tokens visuais
-│   │   ├── style.css           # estilos-base e composição global
-│   │   ├── components.css      # componentes reutilizáveis, se houver
-│   │   ├── responsive.css      # breakpoints e ajustes responsivos
-│   │   └── privacy.css         # somente se existir página de privacidade
+│   │   ├── colors.css
+│   │   ├── style.css
+│   │   └── responsive.css
 │   ├── js/
-│   │   ├── main.js             # ponto de entrada e inicialização
-│   │   ├── navigation.js       # menu e navegação da página
-│   │   ├── faq.js              # comportamento do FAQ
-│   │   ├── contact-form.js     # formulário e composição da mensagem WhatsApp
-│   │   └── animations.js       # IntersectionObserver e efeitos de rolagem
+│   │   ├── main.js
+│   │   ├── navigation.js
+│   │   ├── comparison.js
+│   │   ├── quote-builder.js
+│   │   ├── faq.js
+│   │   └── footer.js
 │   ├── images/
-│   │   └── ...                 # originais e versões otimizadas
-│   └── video/
-│       └── ...                 # vídeos, se mantidos
-├── scripts/                    # ferramentas auxiliares, somente se necessárias
-├── .github/
-│   └── workflows/              # automações, somente se justificadas
+│   ├── video/
+│   └── legacy/
 └── docs/
     ├── index.md
     ├── DOCUMENTO-MESTRE.md
@@ -91,7 +84,7 @@ esytechcell-site/
         └── AUDITORIA-INICIAL.md
 ```
 
-A árvore representa a arquitetura-alvo lógica. Arquivos condicionais ou ainda não justificados — como `components.css`, `privacy.css`, `scripts/` e `.github/workflows/` — só serão criados se a auditoria confirmar necessidade. Não criar arquivos vazios apenas para preencher a estrutura.
+A estrutura foi implementada na branch de reorganização. Arquivos não necessários ao escopo atual — como `components.css`, `privacy.css`, `scripts/` e `.github/workflows/` — não foram criados.
 
 ### Regras de organização por responsabilidade
 
@@ -99,17 +92,16 @@ A árvore representa a arquitetura-alvo lógica. Arquivos condicionais ou ainda 
 - **CSS — `assets/css/`:**
   - `colors.css`: variáveis CSS, paleta, tipografia e tokens globais de design.
   - `style.css`: reset/base, estrutura global, seções e estilos principais.
-  - `components.css`: estilos de elementos reutilizáveis, quando a quantidade e independência dos componentes justificarem.
   - `responsive.css`: media queries, breakpoints e ajustes específicos para celular, tablet e desktop.
-  - `privacy.css`: estilos exclusivos de uma página de privacidade, somente se essa página fizer parte do escopo.
 - **JavaScript — `assets/js/`:**
   - `main.js`: ponto de entrada; importa e inicializa os módulos necessários.
   - `navigation.js`: menu, navegação móvel e estado da seção ativa, se confirmado na auditoria.
+  - `comparison.js`: controle do comparador de imagens antes/depois.
+  - `quote-builder.js`: formulário, resumo, montagem da mensagem, WhatsApp e cópia.
   - `faq.js`: interação de abertura e fechamento das perguntas frequentes.
-  - `contact-form.js`: validação, coleta dos campos e montagem da mensagem para WhatsApp.
-  - `animations.js`: IntersectionObserver, animações de entrada e comportamento relacionado à rolagem.
+  - `footer.js`: atualização do ano no rodapé.
   - Um módulo `data.js` só será criado se houver conjuntos de dados que devam ser mantidos separados da lógica.
-- **Imagens:** padronizar em `assets/images/`. A migração atual de `assets/img/` exige atualizar e conferir todas as referências antes de remover o diretório antigo. Avaliar formatos responsivos e WebP/AVIF quando compatíveis.
+- **Imagens:** padronizar em `assets/images/`. A migração de `assets/img/` para `assets/images/` foi implementada na branch de reorganização; as referências do HTML e metadados foram atualizadas. Avaliar formatos responsivos e WebP/AVIF quando compatíveis.
 - **Vídeos:** manter em `assets/video/` se continuarem necessários; avaliar compressão, dimensões e carregamento.
 - **Scripts e automações:** ferramentas auxiliares ficam em `scripts/`; workflows em `.github/workflows/`. Só adotar quando houver processo repetitivo, ferramenta definida e manutenção justificável.
 - **Documentação:** manter em `docs/`, com decisões em `docs/decisoes/` e registros de auditoria/etapas em `docs/historico/`.
@@ -119,14 +111,14 @@ A árvore representa a arquitetura-alvo lógica. Arquivos condicionais ou ainda 
 
 - Os arquivos CSS devem ser carregados em ordem coerente: tokens/cores antes dos estilos gerais e ajustes responsivos depois das regras-base.
 - O JavaScript deve ter um ponto de entrada claro (`main.js`) e módulos com responsabilidades delimitadas.
-- Preferir módulos ES (`type="module"`) quando a divisão em arquivos for implementada, validando compatibilidade e caminhos no GitHub Pages.
+- O HTML utiliza módulos ES (`type="module"`) e importações relativas; validar carregamento em HTTP/HTTPS e no subdiretório do GitHub Pages.
 - Evitar declarar a mesma função, variável global ou regra CSS em mais de um módulo.
 - Não dividir código por quantidade de linhas: dividir por responsabilidade, coesão e necessidade de manutenção.
 - Se a auditoria demonstrar que um módulo separado não agrega valor, manter a função no módulo mais próximo e registrar a decisão.
 
 ### Estado e restrições da migração
 
-A árvore acima é uma estrutura-alvo, não uma descrição do estado atual. Na auditoria da branch principal, o HTML contém CSS e JavaScript incorporados, enquanto `assets/css/style.css` e `assets/js/script.js` não são referenciados pelo HTML observado e aparentam ser versões anteriores. O diretório de imagens observado é `assets/img/`.
+A estrutura acima corresponde à reorganização implementada na branch `refactor/structure-by-responsibility`. O CSS ativo foi extraído em `colors.css`, `style.css` e `responsive.css`; o JavaScript ativo foi dividido em módulos ES. Os antigos arquivos externos não referenciados foram preservados em `assets/legacy/`. As imagens foram movidas para `assets/images/` e as referências atualizadas.
 
 Nenhum arquivo deve ser movido, sobrescrito ou excluído apenas para fazer a árvore coincidir com a proposta. Antes da migração, comparar os conteúdos incorporados e externos, localizar todas as referências (HTML, CSS, JavaScript, metadados e configurações de publicação), identificar a versão efetivamente utilizada e registrar o plano de transição. Preservar cópias/versões no histórico Git e validar os caminhos após cada mudança.
 
@@ -153,13 +145,15 @@ A auditoria inicial será tratada em **oito etapas sequenciais**, com escopo con
 - Inspecionar integralmente index.html, assets/css/style.css e assets/js/script.js.
 - Comparar o CSS e o JavaScript incorporados no HTML com os arquivos externos, identificando versões, diferenças, dependências e duplicidades.
 - Definir a fonte de verdade de cada recurso antes de qualquer remoção ou substituição.
-- Planejar a extração e divisão do CSS por função (cores/tokens, estilos globais, componentes e responsividade) e do JavaScript por comportamento (inicialização, navegação, FAQ, formulário e animações), conforme as responsabilidades efetivamente encontradas.
-- Definir a migração de `assets/img/` para `assets/images/` após inventário e conferência de todas as referências.
+- Extrair o CSS e JavaScript incorporados e separá-los por responsabilidade, preservando a implementação ativa e os comportamentos existentes.
+- Migrar `assets/img/` para `assets/images/` e atualizar as referências de imagens e metadados.
 - Corrigir referências e caminhos relativos sem alterar indevidamente o comportamento existente.
 - Não excluir arquivos legados até que seu conteúdo tenha sido comparado e sua inutilização comprovada.
 - Registrar no diff os movimentos/renomeações e validar a página após cada grupo de mudanças.
 
-**Critério de conclusão:** estrutura proposta documentada; arquivos ativos e legados identificados; plano de migração revisado; funcionamento preservado por testes de regressão após a implementação.
+**Estado:** extração e modularização implementadas; validação estática concluída. Testes funcionais em navegadores e dispositivos permanecem pendentes.
+
+**Critério de conclusão integral:** além da implementação, executar testes de regressão em navegador e registrar resultados.
 
 ### Etapa 2 — Organização dos recursos e arquivos
 - Inventariar imagens, logotipos, fontes, vídeos e demais recursos.
@@ -170,7 +164,9 @@ A auditoria inicial será tratada em **oito etapas sequenciais**, com escopo con
 - Manter vídeos em `assets/video/` se forem necessários e otimizá-los sem perda inaceitável de qualidade.
 - Não adicionar automações de build ou workflows sem necessidade demonstrada.
 
-**Critério de conclusão:** recursos inventariados, estrutura coerente e caminhos validados; nenhum recurso removido sem confirmação de que não é utilizado.
+**Estado:** migração de imagens e caminhos implementada; recursos preservados. Otimização de imagens/vídeo e medição de desempenho permanecem pendentes.
+
+**Critério de conclusão integral:** recursos otimizados quando justificado, qualidade visual verificada e caminhos validados em navegador.
 
 ### Etapa 3 — Correções funcionais
 - Testar e corrigir navegação, menu mobile, links internos e externos.
@@ -236,8 +232,8 @@ Uma etapa pode gerar correções adicionais se os testes revelarem problemas rel
 ### Ordem e estado do plano
 | Etapa | Descrição | Estado |
 |---|---|---|
-| 1 | Consolidação e organização do código | Planejada — aguarda início autorizado |
-| 2 | Organização dos recursos e arquivos | Planejada |
+| 1 | Consolidação e organização do código | Implementação concluída; testes em navegadores pendentes |
+| 2 | Organização dos recursos e arquivos | Implementação concluída; otimização de mídia pendente |
 | 3 | Correções funcionais | Planejada |
 | 4 | Responsividade e compatibilidade | Planejada |
 | 5 | Acessibilidade e experiência de uso | Planejada |
@@ -273,3 +269,17 @@ A aprovação deste documento define a direção do trabalho, mas cada etapa dev
 
 ## 13. Manutenção
 Atualizar este documento quando houver mudança relevante de objetivo, escopo, stack, arquitetura, plano, publicação ou operação comercial. Resultados detalhados de testes permanecem nos documentos específicos.
+
+
+## 14. Registro da reorganização estrutural — 15/12/2026
+
+O CSS ativo foi separado em tokens/cores, estilos-base e responsividade. O JavaScript foi dividido em inicialização, navegação, comparador antes/depois, construtor de orçamento, FAQ e atualização do rodapé. O HTML passou a carregar folhas externas e módulos ES. As imagens foram movidas para `assets/images/`, com atualização das referências. Os arquivos CSS/JS externos anteriores foram preservados em `assets/legacy/`, sem serem carregados.
+
+**Validação estática:** referências, estrutura e composição dos módulos inspecionadas. **Pendente:** testes em navegadores/dispositivos reais, console, acessibilidade automatizada e desempenho. A implementação estrutural não representa conclusão das oito etapas de auditoria.
+
+
+## 14. Registro da reorganização estrutural — 15/12/2026
+
+O CSS ativo foi separado em tokens/cores, estilos-base e responsividade. O JavaScript foi dividido em inicialização, navegação, comparador antes/depois, construtor de orçamento, FAQ e atualização do rodapé. O HTML passou a carregar folhas externas e módulos ES. As imagens foram movidas para `assets/images/`, com atualização das referências. Os arquivos CSS/JS externos anteriores foram preservados em `assets/legacy/`, sem serem carregados.
+
+**Validação estática:** referências, estrutura e composição dos módulos inspecionadas. **Pendente:** testes em navegadores/dispositivos reais, console, acessibilidade automatizada e desempenho. A implementação estrutural não representa conclusão das oito etapas de auditoria.

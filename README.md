@@ -1,62 +1,41 @@
-# Site — Esytech CELL
+# Esytech CELL
 
 Site institucional da Esytech CELL, assistência técnica de celulares com atendimento em Tijucas — SC.
 
-**Site:** https://eliveltonsantos0793.github.io/esytechcell-site/  
-**Repositório:** https://github.com/eliveltonsantos0793/esytechcell-site
+**Site:** https://eliveltonsantos0793.github.io/esytechcell-site/
 
-## Sobre o projeto
-
-O site apresenta a proposta de atendimento, serviços, processo de orçamento, demonstração de reparo, preços de referência e canais de contato. O formulário prepara uma mensagem e direciona o visitante ao WhatsApp; o site não possui backend ou banco de dados próprio no escopo atual.
+## Objetivo
+Apresentar serviços e processo de atendimento e permitir que o visitante prepare uma solicitação de orçamento pelo WhatsApp. O site é estático e não possui backend ou banco de dados próprio.
 
 ## Tecnologias
-
 - HTML5
 - CSS3
-- JavaScript puro (Vanilla JavaScript)
-- Git e GitHub
+- JavaScript puro em módulos ES
 - GitHub Pages
 
-Não há necessidade atual de React ou de outra biblioteca de interface.
+Não há dependência de React ou processo de build.
 
-## Estrutura atual
-
-A implementação publicada na branch main possui CSS e JavaScript incorporados em index.html. Também existem arquivos externos em assets/css/style.css e assets/js/script.js que não são carregados pela versão atual e precisam ser comparados antes de qualquer reorganização.
-
-Recursos de mídia:
-- assets/img/
-- assets/video/
-
-A estrutura atual e a estrutura-alvo estão documentadas em [docs/ESTRUTURA-DO-PROJETO.md](docs/ESTRUTURA-DO-PROJETO.md).
-
-## Documentação
-
-Consulte o [índice da documentação](docs/index.md) para acessar:
-- Documento Mestre
-- Arquitetura
-- Estrutura do Projeto
-- Guia de Manutenção
-- Publicação e Hospedagem
-- Testes e Validação
-- Decisões Técnicas
-- Auditoria Inicial
+## Organização
+- `index.html`: estrutura, conteúdo, metadados e dados estruturados.
+- `assets/css/colors.css`: tokens e variáveis visuais.
+- `assets/css/style.css`: estilos-base e seções.
+- `assets/css/responsive.css`: breakpoints, movimento reduzido e impressão.
+- `assets/js/main.js`: inicialização dos módulos.
+- `navigation.js`: menu móvel e navegação.
+- `comparison.js`: comparador antes/depois.
+- `quote-builder.js`: formulário, resumo, WhatsApp e cópia.
+- `faq.js`: acordeão FAQ.
+- `footer.js`: ano do rodapé.
+- `assets/images/`: imagens do site.
+- `assets/video/`: vídeo de demonstração.
+- `assets/legacy/`: versões externas anteriores preservadas, não carregadas.
+- `docs/`: documentação de arquitetura, decisões, manutenção, publicação, testes e histórico.
 
 ## Executar localmente
+Abra o projeto com um servidor HTTP local (por exemplo, Live Server no VS Code). Os módulos JavaScript ES devem ser testados via HTTP/HTTPS, não abrindo diretamente por `file://`.
 
-1. Clone o repositório.
-2. Abra a pasta no Visual Studio Code.
-3. Abra index.html no navegador ou utilize uma extensão de servidor local.
+## Documentação
+Consulte [docs/index.md](docs/index.md).
 
-A versão estática atual não exige instalação de dependências.
-
-## Fluxo de contribuição
-
-- Criar uma branch específica para cada etapa.
-- Não realizar alterações diretamente na branch main.
-- Testar e revisar as mudanças antes do Pull Request.
-- Atualizar documentação e CHANGELOG.md quando necessário.
-- Integrar e publicar somente após revisão e autorização do responsável.
-
-## Situação
-
-A documentação inicial está em elaboração na branch docs/initial-structure. A branch main e o site publicado permanecem inalterados nesta etapa.
+## Governança
+O trabalho é realizado em branches específicas. Mudanças estruturais e funcionais devem atualizar documentação e CHANGELOG. A integração na branch principal deve ocorrer após revisão e validação.

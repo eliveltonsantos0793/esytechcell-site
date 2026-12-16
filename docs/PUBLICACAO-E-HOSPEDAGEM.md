@@ -1,42 +1,25 @@
 # Publicação e Hospedagem — Esytech CELL
 
-**Versão:** 0.1 — inicial  
+**Versão:** 0.2 — módulos ES e estrutura atual  
 **Data:** 15/12/2026
 
-## 1. Hospedagem atual
-O repositório informa GitHub Pages habilitado. URL pública associada ao projeto:
-https://eliveltonsantos0793.github.io/esytechcell-site/
+## 1. Hospedagem
+URL pública associada ao projeto: https://eliveltonsantos0793.github.io/esytechcell-site/ . Confirmar a origem de publicação nas configurações do GitHub Pages antes de alterar o fluxo.
 
-A origem exata de publicação deve ser conferida nas configurações do GitHub Pages antes de alterar o fluxo.
-
-## 2. Fluxo de desenvolvimento
-1. Atualizar a branch local a partir de main.
+## 2. Fluxo
+1. Atualizar a branch de trabalho a partir da referência correta.
 2. Criar branch específica.
-3. Realizar alterações aprovadas.
-4. Testar localmente.
-5. Revisar diff e caminhos relativos.
-6. Abrir Pull Request para main.
-7. Revisar e aprovar.
-8. Integrar somente após autorização do responsável.
-9. Aguardar publicação do GitHub Pages.
-10. Testar a URL pública.
+3. Implementar e testar via servidor HTTP local.
+4. Revisar diff, referências e módulos ES.
+5. Abrir Pull Request para `main`.
+6. Integrar após revisão/autorização.
+7. Aguardar o deploy do GitHub Pages e verificar a URL pública.
 
-## 3. Cuidados com GitHub Pages
-- Usar caminhos relativos apropriados ao subdiretório do projeto.
-- Conferir maiúsculas e minúsculas.
-- Confirmar carregamento de CSS, JavaScript, imagens e vídeo.
-- Não assumir hospedagem na raiz de domínio próprio sem validação.
-- Não publicar segredos ou dados privados.
+## 3. Cuidados
+- A página carrega JavaScript ES com `type="module"`; testar por HTTP/HTTPS, não por `file://`.
+- Manter caminhos relativos válidos no subdiretório `/esytechcell-site/`.
+- Conferir maiúsculas/minúsculas e carregamento de CSS, JS, imagens e vídeo.
+- Não presumir domínio personalizado ou DNS sem confirmação.
 
 ## 4. Checklist pós-publicação
-- Página principal abre sem erro.
-- Layout desktop e móvel íntegro.
-- CSS, JavaScript, imagens e vídeo carregam.
-- Links funcionam.
-- Formulário abre WhatsApp com mensagem correta.
-- Menu e FAQ funcionam.
-- Metadados estão corretos.
-- Console sem erros relevantes.
-
-## 5. Limites
-A configuração exata do GitHub Pages, domínio personalizado, DNS e HTTPS deve ser confirmada nas configurações reais antes de registrar detalhes adicionais.
+Conferir abertura da página, layout, console, recursos, menu, comparador, formulário/WhatsApp, FAQ e metadados.
